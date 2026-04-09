@@ -1,27 +1,24 @@
-name: CI # Name of this workflow
+name: CI
 
 on:
   push:
     branches:
-      - main # Run this workflow when code is pushed to main branch
+      - main
 
 jobs:
   build:
-    runs-on: ubuntu-latest # GitHub will run this job on an Ubuntu machine
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-        # Download the repository code into the GitHub machine
 
       - name: Build Docker images
-        run: docker-compose up --build -d
-        # Build and start all containers in background
+        run: docker compose up --build -d
+        # Using new docker compose plugin (not legacy docker-compose)
 
       - name: Check running containers
-        run: docker-compose ps
-        # Show status of all containers
+        run: docker compose ps
 
       - name: Stop containers
-        run: docker-compose down
-        # Stop and remove all containers after test
+        run: docker compose down
